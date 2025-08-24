@@ -1,0 +1,149 @@
+/* === Global Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body, html, #root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+  color: #111827;
+  padding: 1rem;
+}
+
+/* === Todo Container === */
+.todo {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.todo h2 {
+  text-align: center;
+  color: #e11d48;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* === Form === */
+.todo form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap; /* mobile support */
+}
+
+.todo input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+  min-width: 0; /* flex shrink fix */
+}
+
+.todo input:focus {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+}
+
+.todo button[type="submit"] {
+  background: #e11d48;
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+  flex-shrink: 0;
+}
+
+.todo button[type="submit"]:hover {
+  background: #be123c;
+}
+
+/* === Todo List === */
+.todo ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.todo li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-wrap: wrap; /* for small screens */
+  gap: 0.5rem;
+}
+
+.todo li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.todo li span {
+  flex: 1;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+/* === Delete Button === */
+.todo li button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.todo li button:hover {
+  background: #dc2626;
+}
+
+/* === Responsive Breakpoints === */
+@media (max-width: 600px) {
+  .todo {
+    padding: 1.2rem;
+    border-radius: 16px;
+  }
+
+  .todo h2 {
+    font-size: 1.4rem;
+  }
+
+  .todo input {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .todo button[type="submit"] {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .todo li {
+    padding: 0.6rem 0.8rem;
+  }
+}
